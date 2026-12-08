@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>祈福园地｜华华祝福地</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui, sans-serif;}
+body{background-color:#f7f5ee;color:#333;overflow-x:hidden;}
+nav{
+  background:#3a6b35;
+  padding:16px;
+  text-align:center;
+}
+nav a{
+  color:#fff;
+  text-decoration:none;
+  margin:0 14px;
+  font-size:18px;
+}
+nav a:hover{text-decoration:underline;}
+.wrap{position:relative;width:100vw;height:calc(100vh - 64px);overflow:hidden;}
+/* 大树画布区域 */
+.tree-area{width:100%;height:100%;position:relative;background:linear-gradient(#e8f3e6,#f7f5ee);}
+.tree{
+  position:absolute;
+  left:50%;
+  bottom:0;
+  transform:translateX(-50%);
+  width:90vw;
+  height:90vh;
+  background: radial-gradient(ellipse at center, #488c42 0%, #2e632a 55%, #1f471c 100%);
+  border-radius: 50% 50% 10% 10%;
+}
+.trunk{
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:120px;
+  height:220px;
+  background:#6b4b35;
+  border-radius:10px;
+}
+.flower-ground{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:120px;
+  background:#84b87e;
+}
+.flower-ground::after{
+  content:"🌸🌷🌼💐🌷🌸🌼🌷🌸🌼💐";
+  white-space:nowrap;
+  font-size:28px;
+  position:absolute;
+  width:100%;
+  text-align:center;
+  bottom:10px;
+}
+/* 祈福挂件 */
+.item{
+  position:absolute;
+  font-size:34px;
+  animation: swing 2.2s ease-in-out infinite;
+  cursor:pointer;
+  transform-origin:top center;
+}
+@keyframes swing{
+  0%,100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+/* 木鱼 角落 */
+.muyu-box{
+  position:absolute;
+  right:20px;
+  bottom:140px;
+  width:130px;
+  text-align:center;
+  z-index:10;
+}
+.muyu{
+  font-size:70px;
+  cursor:pointer;
+  display:inline-block;
+  transition: transform 0.1s;
+}
+.muyu:active{transform:scale(0.92);}
+.merit-text{font-size:16px;color:#3a6b35;margin-top:4px;font-weight:bold;}
+/* 提交面板 */
+.panel{
+  position:absolute;
+  top:20px;
+  left:20px;
+  background:rgba(255,255,255,0.92);
+  padding:18px;
+  border-radius:14px;
+  z-index:10;
+  max-width:340px;
+}
+.panel h3{color:#2c5228;margin-bottom:10px;}
+.item-select{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+.opt{
+  padding:6px 10px;
+  border:1px solid #ccc;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:22px;
+}
+.opt.selected{background:#d93f3f;color:white;border-color:#b82c2c;}
+input,textarea{
+  width:100%;
+  padding:8px;
+  margin:6px 0;
+  border:1px solid #bbb;
+  border-radius:8px;
+  font-size:15px;
+}
+button{
+  width:100%;
+  padding:10px;
+  background:#3a6b35;
+  color:white;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+  cursor:pointer;
+}
+button:hover{background:#2c5228;}
+.tip{margin-top:8px;font-size:13px;color:#666;}
+footer{text-align:center;padding:8px;color:#777;font-size:13px;background:#f7f5ee;}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html">首页</a>
+  <a href="bless.html">祈福园地</a>
+  <a href="timeline.html">赛事时间线</a>
+  <a href="voice.html">语音存档</a>
+  <a href="support.html">应援集合</a>
+</nav>
+<div class="wrap">
+  <div class="tree-area">
+    <div class="tree"></div>
+    <div class="trunk"></div>
+    <div class="flower-ground"></div>
+    <div id="items"></div>
+  </div>
+
+  <div class="muyu-box">
+    <div class="muyu" id="muyu">🪵</div>
+    <div class="merit-text">为花花祈福 · 功德：<span id="merit">0</span></div>
+  </div>
+
+  <div class="panel">
+    <h3>挂上祈福挂件</h3>
+    <div class="item-select">
+      <span class="opt" data-type="sign">🏷️牌子</span>
+      <span class="opt" data-type="trophy">🏆奖杯</span>
+      <span class="opt" data-type="pinkflower">🌸粉花</span>
+      <span class="opt" data-type="apple">🍎平安果</span>
+      <span class="opt" data-type="knot">🪢平安结</span>
+      <span class="opt" data-type="knot2">🥟平安扣</span>
+    </div>
+    <input id="nick" placeholder="昵称（可选）">
+    <textarea id="msg" placeholder="写下祝福留言（牌子）"></textarea>
+    <button id="submitBtn">提交祈福，等待审核</button>
+    <div class="tip">提交后需要你后台审核通过，才会显示在树上</div>
+  </div>
+</div>
+<footer>华华祝福地 · 祈福园地</footer>
+
+<script>
+// ========== 这里是你的 Supabase 信息 ==========
+const SUPABASE_URL = "https://edauoeuibgwhrztwtrsw.supabase.co";
+const SUPABASE_KEY = "sb_publishable_uqFsV3wU9s-LQhiLfZjcVQ_lBmLYqXw";
+const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// 挂件图标映射
+const iconMap = {
+  sign:"🏷️",
+  trophy:"🏆",
+  pinkflower:"🌸",
+  apple:"🍎",
+  knot:"🪢",
+  knot2:"🥟"
+};
+let selectedType = "sign";
+const opts = document.querySelectorAll(".opt");
+opts.forEach(o=>{
+  o.onclick = ()=>{
+    opts.forEach(x=>x.classList.remove("selected"));
+    o.classList.add("selected");
+    selectedType = o.dataset.type;
+  }
+});
+opts[0].classList.add("selected");
+
+// 加载已经审核通过的祝福
+async function loadBless(){
+  const {data} = await supabase
+    .from("blessings")
+    .select("*")
+    .eq("status","approved");
+  const wrap = document.getElementById("items");
+  wrap.innerHTML = "";
+  if(!data) return;
+  data.forEach(row=>{
+    const el = document.createElement("div");
+    el.className = "item";
+    el.innerText = iconMap[row.item_type] || "🏷️";
+    el.style.left = (15 + Math.random()*70)+"%";
+    el.style.top = (5 + Math.random()*65)+"%";
+    el.title = `${row.nickname || "匿名"}：${row.message || ""}`;
+    wrap.appendChild(el);
+  })
+}
+
+// 提交新祝福
+document.getElementById("submitBtn").onclick = async ()=>{
+  const nick = document.getElementById("nick").value.trim();
+  const msg = document.getElementById("msg").value.trim();
+  await supabase.from("blessings").insert([{
+    nickname: nick,
+    message: msg,
+    item_type: selectedType,
+    status: "pending"
+  }]);
+  alert("提交成功！等待管理员审核");
+  document.getElementById("nick").value = "";
+  document.getElementById("msg").value = "";
+}
+
+// 木鱼敲击 + 功德计数
+let merit = Number(localStorage.getItem("huahua-merit")||0);
+document.getElementById("merit").innerText = merit;
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+document.getElementById("muyu").onclick = ()=>{
+  merit++;
+  localStorage.setItem("huahua-merit", merit);
+  document.getElementById("merit").innerText = merit;
+  // 木鱼敲击声
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(90, audioCtx.currentTime + 0.15);
+  gain.gain.setValueAtTime(0.45, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+  osc.start();
+  osc.stop(audioCtx.currentTime + 0.2);
+}
+
+loadBless();
+</script>
+</body>
+</html>
