@@ -99,10 +99,53 @@ textarea{height:70px;line-height:1.5;}
     <g id="tags"></g>
   </svg>
 
-  <div class="muyu" id="muyu">
-    <span class="ico">🪵</span>
-    <span class="txt">功德 <b id="merit">0</b></span>
-  </div>
+  <div class="muyu" id="muyu" style="position:absolute;left:14px;bottom:86px;text-align:center;z-index:6;cursor:pointer;user-select:none;">
+  <style>@keyframes muyuFloat{0%{opacity:0;transform:translate(-50%,6px);}20%{opacity:1;transform:translate(-50%,0);}100%{opacity:0;transform:translate(-50%,-28px);}}</style>
+  <svg width="88" height="80" viewBox="0 0 140 126" style="display:block;overflow:visible;">
+    <g id="muyu-body" style="transform-origin:70px 98px;transition:transform .12s;">
+      <path d="M26 74 C26 52 44 40 70 40 C96 40 112 54 114 70 C115 78 118 82 124 85 C118 92 106 92 96 90 C88 96 78 100 68 100 C44 100 26 90 26 74 Z"
+            fill="#E0B48F" stroke="#2B241D" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M32 78 C50 88 90 86 114 76" fill="none" stroke="#2B241D" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="76" cy="75" r="5.4" fill="#2B241D"/>
+    </g>
+    <g id="muyu-mallet" style="transform-origin:88px 12px;transition:transform .3s cubic-bezier(.34,1.6,.5,1);">
+      <path d="M88 12 L58 44" stroke="#2B241D" stroke-width="4.2" stroke-linecap="round"/>
+      <circle cx="52" cy="50" r="8.4" fill="#E0B48F" stroke="#2B241D" stroke-width="4"/>
+    </g>
+  </svg>
+  <div style="font-size:10px;color:#6B7A5E;letter-spacing:.08em;">功德 <b id="merit">0</b></div>
+  <script>
+  (function(){
+    var box=document.getElementById('muyu');
+    var body=document.getElementById('muyu-body');
+    var mallet=document.getElementById('muyu-mallet');
+    var meritEl=document.getElementById('merit');
+    var merit=Number(localStorage.getItem('hh_merit')||0);
+    meritEl.textContent=merit;
+    var ac=null,timer=null;
+    box.addEventListener('click',function(){
+      merit++; localStorage.setItem('hh_merit',merit); meritEl.textContent=merit;
+      mallet.style.transform='rotate(24deg)';
+      body.style.transform='scale(1.05,.94)';
+      clearTimeout(timer);
+      timer=setTimeout(function(){ mallet.style.transform='rotate(0deg)'; body.style.transform='scale(1,1)'; },120);
+      var p=document.createElement('div');
+      p.textContent='+1';
+      p.style.cssText='position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:12px;font-weight:600;color:#C8402F;pointer-events:none;animation:muyuFloat .9s ease-out forwards;';
+      box.appendChild(p);
+      setTimeout(function(){ if(p.parentNode) p.remove(); },900);
+      try{
+        if(!ac) ac=new (window.AudioContext||window.webkitAudioContext)();
+        var t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+        o.type='sine'; o.frequency.setValueAtTime(520,t);
+        o.frequency.exponentialRampToValueAtTime(280,t+0.06);
+        g.gain.setValueAtTime(0.35,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.1);
+        o.connect(g).connect(ac.destination); o.start(t); o.stop(t+0.12);
+      }catch(e){}
+    });
+  })();
+  </script>
+</div>
 
   <button class="addbtn" id="addBtn">挂 一 个 祈 福</button>
 </div>
