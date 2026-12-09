@@ -3,166 +3,63 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>祈福园地｜华华祝福地</title>
+<title>祈福园地｜🌸花花祝福地🌸</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-// ========= 替换成你自己的 =========
-const supabaseUrl = "https://edauoeuibgwhrztwtrsw.supabase.co";
-const supabaseKey = "sb_publishable_uqFsV3wU9s-LQhiLfZjcVQ_lBmLYqXw";
-const supabase = supabase.createClient(supabaseUrl, supabaseKey);
-</script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;}
-body {
-  background-color: #f7f5e9;
-  overflow-x: hidden;
-  font-family: system-ui, sans-serif;
-}
-/* 导航栏，和你首页一致 */
-nav{
-  background:#3a6b35;
-  padding:16px;
-  text-align:center;
-  z-index:20;
-  position:relative;
-}
-nav a{
-  color:#fff;
-  text-decoration:none;
-  margin:0 14px;
-  font-size:18px;
-}
-nav a:hover{text-decoration:underline;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    background:#FBF8EE;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    display:flex;flex-direction:column;overflow:hidden;
+  }
+  nav{
+    flex:0 0 46px;background:#3F6B37;display:flex;align-items:center;justify-content:center;
+    gap:min(4vw,38px);z-index:5;
+  }
+  nav a{color:#fff;text-decoration:none;font-size:14px;letter-spacing:.12em;opacity:.93;}
+  nav a:hover{opacity:1;text-decoration:underline;}
 
-.scene-wrap {
-  position: relative;
-  width: 100%;
-  min-height: calc(100vh - 64px);
-  overflow: hidden;
-}
-.grass {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  height: 220px;
-  background: linear-gradient(to top, #a7d88c, #c8ecb0);
-  border-radius: 120px 120px 0 0;
-}
-.flower {
-  position: absolute;
-  font-size: 24px;
-  pointer-events:none;
-}
-.tree-group {
-  display: flex;
-  justify-content: center;
-  gap: 120px;
-  position: absolute;
-  bottom: 180px;
-  width: 100%;
-}
-.tree {
-  position: relative;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-}
-.tree-trunk {
-  width:32px;
-  height:64px;
-  background:#7b4a2b;
-  border-radius:0 0 10px 10px;
-}
-.tree-crown {
-  position: relative;
-  width:160px;
-  height:140px;
-  margin-bottom:-6px;
-}
-.ball {
-  position:absolute;
-  border-radius:50%;
-  background:radial-gradient(circle at 30% 30%, #a2e07e, #58b058);
-  opacity:0.93;
-}
-.bless-wrap {
-  position: absolute;
-  z-index:3;
-}
-.bless-line {
-  width:1px;
-  background:#333;
-  margin:0 auto;
-}
-.bless-tag {
-  font-size:20px;
-  cursor:pointer;
-}
-.muyu-wrap {
-  position: absolute;
-  left: 30px;
-  bottom: 90px;
-  z-index: 5;
-  cursor: pointer;
-  user-select: none;
-}
-@keyframes float-up {
-  0% {opacity:1; transform:translateX(-50%) translateY(0);}
-  100% {opacity:0; transform:translateX(-50%) translateY(-36px);}
-}
-.merit-popup {
-  position: absolute;
-  left: 50%;
-  top: -14px;
-  color:#b83222;
-  font-weight:bold;
-  animation: float-up 0.9s ease-out forwards;
-  pointer-events:none;
-  font-size:18px;
-}
-.btn-bless {
-  position:absolute;
-  bottom:220px;
-  left:50%;
-  transform:translateX(-50%);
-  z-index:10;
-  background:#d63031;
-  color:white;
-  border:none;
-  padding:10px 24px;
-  border-radius:999px;
-  font-size:16px;
-  cursor:pointer;
-}
-.modal {
-  display:none;
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,0.35);
-  z-index:20;
-  align-items:center;
-  justify-content:center;
-}
-.modal-box {
-  background:#fff;
-  padding:24px;
-  border-radius:16px;
-  width:min(90%,420px);
-}
-.modal input,.modal textarea {
-  width:100%;
-  margin:8px 0;
-  padding:10px;
-  border:1px solid #ddd;
-  border-radius:8px;
-}
-.modal-buttons {
-  display:flex;gap:10px;margin-top:12px;
-}
+  .scene{flex:1;position:relative;overflow:hidden;}
+  #world{position:absolute;inset:0;width:100%;height:100%;display:block;}
+
+  .sway{animation:sway 6s ease-in-out infinite;transform-box:view-box;}
+  @keyframes sway{0%,100%{transform:rotate(-1.6deg);}50%{transform:rotate(1.6deg);}}
+  .pop{animation:popIn .55s cubic-bezier(.2,1.5,.4,1);transform-box:view-box;}
+  @keyframes popIn{0%{opacity:0;transform:translateY(-16px) scale(.55);}100%{opacity:1;transform:none;}}
+  #muyu{cursor:pointer;user-select:none;}
+
+  .addbtn{
+    position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);
+    padding:11px 32px;border:none;border-radius:999px;background:#DB4B39;color:#fff;
+    font-family:inherit;font-size:15px;letter-spacing:.22em;cursor:pointer;z-index:8;
+    box-shadow:0 8px 20px rgba(219,75,57,.28);transition:.18s;
+  }
+  .addbtn:hover{background:#c53927;transform:translateX(-50%) translateY(-2px);}
+
+  .mask{position:fixed;inset:0;background:rgba(52,42,30,.32);display:none;
+        align-items:center;justify-content:center;z-index:30;padding:18px;}
+  .mask.on{display:flex;}
+  .modal{width:100%;max-width:340px;background:#FFFDF6;border:1px solid #EFE3CB;
+         border-radius:16px;padding:20px;box-shadow:0 20px 46px rgba(80,60,40,.22);}
+  .modal h3{font-size:16px;color:#3F5F33;letter-spacing:.1em;}
+  .modal .hint{font-size:11px;color:#A99C86;margin:4px 0 12px;}
+  .types{display:flex;gap:7px;margin-bottom:6px;}
+  .type{flex:1;padding:6px 0;border:1px solid #E4D5B4;border-radius:10px;background:#fff;
+        font-size:16px;line-height:1;cursor:pointer;text-align:center;}
+  .type.sel{background:#FBE7E2;border-color:#DB4B39;}
+  input,textarea{width:100%;border:1px solid #EBDFC7;background:#FDFAF3;border-radius:10px;
+        padding:9px 11px;font-family:inherit;font-size:14px;color:#2B241D;outline:none;
+        resize:none;margin-top:8px;}
+  textarea{height:70px;line-height:1.5;}
+  .row{display:flex;gap:10px;margin-top:14px;}
+  .row button{flex:1;padding:10px;border-radius:10px;border:1px solid #EBDFC7;background:#fff;
+        font-family:inherit;font-size:14px;letter-spacing:.1em;cursor:pointer;color:#8A7660;}
+  .row .ok{background:#3F6B37;border-color:#3F6B37;color:#fff;}
 </style>
 </head>
 <body>
-<!-- 导航栏恢复 -->
+
 <nav>
   <a href="index.html">首页</a>
   <a href="bless.html">祈福园地</a>
@@ -171,194 +68,345 @@ nav a:hover{text-decoration:underline;}
   <a href="support.html">应援集合</a>
 </nav>
 
-<div class="scene-wrap" id="scene">
-  <div class="grass"></div>
-  <!-- 小花位置和截图对齐 -->
-  <div class="flower" style="left:45px;bottom:130px;">🌸</div>
-  <div class="flower" style="left:110px;bottom:122px;">🌸</div>
-  <div class="flower" style="right:60px;bottom:126px;">🌼</div>
+<div class="scene">
+  <svg id="world" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="gGrass" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#CDE79E"/>
+        <stop offset="100%" stop-color="#99C566"/>
+      </linearGradient>
+      <linearGradient id="gTrunk" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#6E4529"/>
+        <stop offset="35%" stop-color="#9A6440"/>
+        <stop offset="70%" stop-color="#8A5735"/>
+        <stop offset="100%" stop-color="#5F3A21"/>
+      </linearGradient>
+      <radialGradient id="L1" cx="34%" cy="26%" r="82%">
+        <stop offset="0%" stop-color="#CFE7A0"/><stop offset="50%" stop-color="#99C566"/>
+        <stop offset="100%" stop-color="#78A64B"/>
+      </radialGradient>
+      <radialGradient id="L2" cx="32%" cy="24%" r="84%">
+        <stop offset="0%" stop-color="#C6DF96"/><stop offset="50%" stop-color="#8FBC5F"/>
+        <stop offset="100%" stop-color="#6E9B45"/>
+      </radialGradient>
+      <radialGradient id="L3" cx="36%" cy="28%" r="80%">
+        <stop offset="0%" stop-color="#D8EDB0"/><stop offset="50%" stop-color="#AACF79"/>
+        <stop offset="100%" stop-color="#86B357"/>
+      </radialGradient>
+    </defs>
 
-  <div class="tree-group">
-    <!-- 左树：4个圆球，和截图一致 -->
-    <div class="tree" data-tree="left">
-      <div class="tree-crown">
-        <div class="ball" style="width:72px;height:72px;top:6px;left:0;"></div>
-        <div class="ball" style="width:68px;height:68px;top:0;left:52px;"></div>
-        <div class="ball" style="width:70px;height:70px;top:50px;left:22px;"></div>
-        <div class="ball" style="width:64px;height:64px;top:32px;left:72px;"></div>
-      </div>
-      <div class="tree-trunk"></div>
-    </div>
-    <!-- 中间树 -->
-    <div class="tree" data-tree="center">
-      <div class="tree-crown">
-        <div class="ball" style="width:72px;height:72px;top:6px;left:0;"></div>
-        <div class="ball" style="width:68px;height:68px;top:0;left:52px;"></div>
-        <div class="ball" style="width:70px;height:70px;top:50px;left:22px;"></div>
-        <div class="ball" style="width:64px;height:64px;top:32px;left:72px;"></div>
-      </div>
-      <div class="tree-trunk"></div>
-    </div>
-    <!-- 右树 -->
-    <div class="tree" data-tree="right">
-      <div class="tree-crown">
-        <div class="ball" style="width:72px;height:72px;top:6px;left:0;"></div>
-        <div class="ball" style="width:68px;height:68px;top:0;left:52px;"></div>
-        <div class="ball" style="width:70px;height:70px;top:50px;left:22px;"></div>
-        <div class="ball" style="width:64px;height:64px;top:32px;left:72px;"></div>
-      </div>
-      <div class="tree-trunk"></div>
-    </div>
-  </div>
+    <!-- 背景 -->
+    <rect x="0" y="0" width="1000" height="600" fill="#FBF8EE"/>
 
-  <!-- 左下角木鱼 -->
-  <div class="muyu-wrap" id="muyu">
-    <svg width="130" height="115" viewBox="0 0 140 126">
-      <g id="muyu-body" style="transform-origin:70px 98px;transition:transform .12s;">
-        <path d="M26 74 C26 52 44 40 70 40 C96 40 112 54 114 70 C115 78 118 82 124 85 C118 92 106 92 96 90 C88 96 78 100 68 100 C44 100 26 90 26 74 Z"
-              fill="#E0B48F" stroke="#2B241D" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M32 78 C50 88 90 86 114 76" fill="none" stroke="#2B241D" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="76" cy="75" r="5.4" fill="#2B241D"/>
+    <!-- 草地 -->
+    <path d="M0 536 Q250 514 500 522 Q750 530 1000 512 L1000 600 L0 600 Z" fill="url(#gGrass)"/>
+    <path d="M0 536 Q250 514 500 522 Q750 530 1000 512" fill="none" stroke="#BDDB90" stroke-width="3" opacity=".7"/>
+
+    <!-- 树（脚本绘制） -->
+    <g id="trees"></g>
+    <!-- 花草 -->
+    <g id="flora"></g>
+    <!-- 祈福挂件 -->
+    <g id="tags"></g>
+
+    <!-- 木鱼 -->
+    <g id="muyu" transform="translate(18,416)">
+      <g id="mBody">
+        <path d="M20 100
+                 C20 62 44 38 96 36
+                 C148 34 180 60 180 92
+                 C180 113 150 127 100 127
+                 C56 127 20 118 20 100 Z"
+              fill="#D9A882" stroke="#1E1A16" stroke-width="6.4" stroke-linejoin="round"/>
+        <path d="M26 107 C56 121 112 122 152 109 L177 114"
+              fill="none" stroke="#1E1A16" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="126" cy="106" r="6.6" fill="#1E1A16"/>
       </g>
-      <g id="muyu-mallet" style="transform-origin:88px 12px;transition:transform .3s cubic-bezier(.34,1.6,.5,1);">
-        <path d="M88 12 L58 44" stroke="#2B241D" stroke-width="4.2" stroke-linecap="round"/>
-        <circle cx="52" cy="50" r="8.4" fill="#E0B48F" stroke="#2B241D" stroke-width="4"/>
+      <g id="mMallet">
+        <path d="M68 50 L132 2" stroke="#1E1A16" stroke-width="7.5" stroke-linecap="round"/>
+        <circle cx="62" cy="58" r="15" fill="#D9A882" stroke="#1E1A16" stroke-width="6.4"/>
       </g>
-    </svg>
-    <div style="text-align:center; font-size:12px;color:#556b4f;">功德 <b id="merit">0</b></div>
-  </div>
 
-  <button class="btn-bless" id="openModal">挂一个祈福</button>
+      <text x="102" y="160" text-anchor="middle" font-size="13" fill="#5C7350"
+            font-family="PingFang SC, Microsoft YaHei, sans-serif">功德 <tspan id="merit" font-weight="700">0</tspan></text>
+    </g>
+  </svg>
+
+  <button class="addbtn" id="addBtn">挂 一 个 祈 福</button>
 </div>
 
-<div class="modal" id="blessModal">
-  <div class="modal-box">
+<div class="mask" id="mask">
+  <div class="modal">
     <h3>写下你的祈福</h3>
-    <input id="nickInput" placeholder="昵称（可选）">
-    <textarea id="contentInput" rows="4" placeholder="写下心愿..." required></textarea>
-    <div class="modal-buttons">
-      <button id="sendBless">提交</button>
-      <button id="closeModal">取消</button>
+    <div class="hint">审核通过后会挂到树上</div>
+    <div class="types" id="types">
+      <div class="type sel" data-t="sign">🏷️</div>
+      <div class="type" data-t="flower">🌸</div>
+      <div class="type" data-t="trophy">🏆</div>
+      <div class="type" data-t="apple">🍎</div>
+      <div class="type" data-t="star">⭐</div>
+    </div>
+    <input id="nick" maxlength="10" placeholder="你的昵称（可不填）">
+    <textarea id="msg" maxlength="40" placeholder="写给花花的一句话…"></textarea>
+    <div class="row">
+      <button id="cancel">取消</button>
+      <button class="ok" id="ok">挂上去</button>
     </div>
   </div>
 </div>
 
 <script>
-(function(){
-  const box = document.getElementById('muyu');
-  const body = document.getElementById('muyu-body');
-  const mallet = document.getElementById('muyu-mallet');
-  const meritEl = document.getElementById('merit');
-  let merit = Number(localStorage.getItem('bless_merit') || 0);
-  meritEl.textContent = merit;
-  let ac = null;
+const SUPABASE_URL = "https://edauoeuibgwhrztwtrsw.supabase.co";
+const SUPABASE_KEY = "sb_publishable_uqFsV3wU9s-LQhiLfZjcVQ_lBmLYqXw";
+let db = null;
+try{
+  if(window.supabase) db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+}catch(err){ console.error("Supabase 初始化失败", err); }
 
-  box.onclick = () => {
-    merit++;
-    localStorage.setItem('bless_merit', merit);
-    meritEl.textContent = merit;
-    mallet.style.transform = 'rotate(24deg)';
-    body.style.transform = 'scale(1.05,0.94)';
-    setTimeout(()=>{
-      mallet.style.transform = 'rotate(0deg)';
-      body.style.transform = 'scale(1,1)';
-    },120);
+const NS = "http://www.w3.org/2000/svg";
+const el = (n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const treesG = document.getElementById("trees");
+const floraG = document.getElementById("flora");
+const tagsG  = document.getElementById("tags");
 
-    const p = document.createElement('div');
-    p.className = 'merit-popup';
-    p.innerText = '+1';
-    box.appendChild(p);
-    setTimeout(()=>p.remove(),900);
+/* ---------- 三棵树：同尺寸，横向填满 ---------- */
+const CROWN_CY = 252;
+const TREES = [
+  {cx:232, cy:CROWN_CY},
+  {cx:520, cy:CROWN_CY-4},
+  {cx:812, cy:CROWN_CY}
+];
 
-    try {
-      if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
-      const t = ac.currentTime;
-      const o = ac.createOscillator();
-      const g = ac.createGain();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(520, t);
-      o.frequency.exponentialRampToValueAtTime(280, t + 0.06);
-      g.gain.setValueAtTime(0.35, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
-      o.connect(g).connect(ac.destination);
-      o.start(t);
-      o.stop(t + 0.12);
-    }catch(e){}
+const BUMPS = [
+  {dx:0,dy:12,r:158,g:"L2"},
+  {dx:-146,dy:-6,r:58,g:"L3"},
+  {dx:-120,dy:72,r:60,g:"L1"},
+  {dx:-60,dy:120,r:62,g:"L3"},
+  {dx:6,dy:130,r:62,g:"L1"},
+  {dx:72,dy:118,r:60,g:"L3"},
+  {dx:126,dy:62,r:60,g:"L1"},
+  {dx:148,dy:-14,r:58,g:"L3"},
+  {dx:106,dy:-88,r:60,g:"L1"},
+  {dx:44,dy:-130,r:62,g:"L3"},
+  {dx:-26,dy:-134,r:60,g:"L1"},
+  {dx:-94,dy:-104,r:60,g:"L3"},
+  {dx:-150,dy:-64,r:56,g:"L1"},
+  {dx:-2,dy:6,r:104,g:"L1"},
+  {dx:-84,dy:-30,r:76,g:"L3"},
+  {dx:80,dy:-24,r:76,g:"L2"},
+  {dx:-52,dy:78,r:72,g:"L2"},
+  {dx:56,dy:82,r:72,g:"L1"},
+  {dx:6,dy:-88,r:74,g:"L2"}
+];
+
+(function drawTrees(){
+  TREES.forEach(t=>{
+    const g = el("g",{});
+    const cx = t.cx, cy = t.cy;
+
+    /* 树干：粗壮，底宽上窄 */
+    g.appendChild(el("path",{
+      d:`M${cx-30} 554
+         C${cx-28} 500 ${cx-25} 452 ${cx-23} 400
+         L${cx+23} 400
+         C${cx+25} 452 ${cx+28} 500 ${cx+30} 554 Z`,
+      fill:"url(#gTrunk)"
+    }));
+    /* 分叉枝条（大部分被树冠挡住） */
+    g.appendChild(el("path",{
+      d:`M${cx-6} 498 C${cx-28} 484 ${cx-50} 466 ${cx-62} 420`,
+      stroke:"#8B5636","stroke-width":27,"stroke-linecap":"round",fill:"none"
+    }));
+    g.appendChild(el("path",{
+      d:`M${cx+6} 498 C${cx+28} 484 ${cx+50} 466 ${cx+62} 420`,
+      stroke:"#8B5636","stroke-width":27,"stroke-linecap":"round",fill:"none"
+    }));
+    /* 树干高光 */
+    g.appendChild(el("path",{
+      d:`M${cx-13} 550 C${cx-13} 500 ${cx-12} 456 ${cx-11} 412`,
+      stroke:"#B98A62","stroke-width":6,"stroke-linecap":"round",fill:"none",opacity:".5"
+    }));
+
+    /* 树冠 */
+    BUMPS.forEach(b=>{
+      g.appendChild(el("circle",{cx:cx+b.dx,cy:cy+b.dy,r:b.r,fill:`url(#${b.g})`}));
+    });
+
+    treesG.appendChild(g);
+  });
+})();
+
+/* ---------- 草地上的小花与草 ---------- */
+(function drawFlora(){
+  const pinks = ["#F2A0B8","#F8BFD1","#EE93AE"];
+  for(let i=0;i<76;i++){
+    const x = 16 + Math.random()*968;
+    const y = 534 + Math.random()*56;
+    // 避开木鱼
+    if(x < 270 && y < 575) continue;
+    const r = 3.4 + Math.random()*2.1;
+    const c = i%7===0 ? "#FFFFFF" : pinks[Math.floor(Math.random()*pinks.length)];
+    const g = el("g",{});
+    g.appendChild(el("line",{x1:x,y1:y,x2:x,y2:y+9,stroke:"#7CAB55","stroke-width":2,"stroke-linecap":"round"}));
+    for(let p=0;p<5;p++){
+      const a = Math.PI*2/5*p - Math.PI/2;
+      g.appendChild(el("circle",{cx:x+Math.cos(a)*r,cy:y+Math.sin(a)*r,r:r*.9,fill:c}));
+    }
+    g.appendChild(el("circle",{cx:x,cy:y,r:r*.5,fill:"#F5C84A"}));
+    floraG.appendChild(g);
+  }
+  for(let i=0;i<14;i++){
+    const x = 280 + Math.random()*700;
+    const y = 552 + Math.random()*44;
+    floraG.appendChild(el("path",{
+      d:`M${x} ${y} C${x-5} ${y-11} ${x-8} ${y-19} ${x-11} ${y-25}
+         M${x} ${y} C${x+2} ${y-13} ${x+4} ${y-21} ${x+6} ${y-29}
+         M${x} ${y} C${x+7} ${y-9} ${x+12} ${y-15} ${x+16} ${y-21}`,
+      stroke:"#7CAB55","stroke-width":2.2,fill:"none","stroke-linecap":"round",opacity:".7"
+    }));
   }
 })();
 
-async function loadBlessings() {
-  const { data, error } = await supabase
-    .from('blessings')
-    .select('id, nickname, content')
-    .eq('status', 'approved');
+/* ---------- 挂点：每棵树 6 个，绳子长短错落 ---------- */
+const ANCHORS = [];
+[[ -60,50],[-8,88],[40,46],[92,92],[140,52],[172,40]].forEach(([dx,len])=>{
+  ANCHORS.push({x:TREES[0].cx+dx, y:404, len:len});
+});
+[[ -140,64],[-86,104],[-28,56],[32,96],[92,62],[144,44]].forEach(([dx,len])=>{
+  ANCHORS.push({x:TREES[1].cx+dx, y:400, len:len});
+});
+[[ -144,52],[-92,92],[-34,48],[26,88],[84,60],[138,42]].forEach(([dx,len])=>{
+  ANCHORS.push({x:TREES[2].cx+dx, y:404, len:len});
+});
 
-  if (error) {
-    console.error('加载祝福失败：', error);
-    return;
+const EMOJI = {sign:"🏷️",flower:"🌸",trophy:"🏆",apple:"🍎",star:"⭐"};
+
+function addTag(row, idx, isNew){
+  const a = ANCHORS[idx % ANCHORS.length];
+  const round = Math.floor(idx / ANCHORS.length);
+  const x = a.x + round*6;
+  const y0 = a.y + round*4;
+  const top = y0 + a.len;
+
+  const g = el("g",{});
+  const swing = el("g",{class:"swing"+(isNew?" pop":"")});
+  swing.style.transformOrigin = `${x}px ${y0}px`;
+  swing.style.animationDelay = (Math.random()*5).toFixed(2)+"s";
+
+  swing.appendChild(el("line",{x1:x,y1:y0,x2:x,y2:top,
+    stroke:"#C08560","stroke-width":1.7,"stroke-linecap":"round"}));
+
+  const type = row.item_type || "sign";
+  if(type === "sign"){
+    swing.appendChild(el("rect",{x:x-8,y:top,width:17,height:25,rx:2.5,
+      fill:"#E88A4E",stroke:"#C4602C","stroke-width":1.3}));
+    swing.appendChild(el("circle",{cx:x,cy:top+5.5,r:1.8,fill:"#FFF6E8"}));
+    swing.appendChild(el("line",{x1:x,y1:top+25,x2:x,y2:top+31,stroke:"#C4602C","stroke-width":1.4}));
+    swing.appendChild(el("circle",{cx:x,cy:top+32,r:1.9,fill:"#C4602C"}));
+  }else{
+    const t = el("text",{x:x,y:top+21,"text-anchor":"middle","font-size":22});
+    t.textContent = EMOJI[type] || "🌸";
+    swing.appendChild(t);
   }
 
-  const crowns = Array.from(document.querySelectorAll('.tree-crown'));
-  data.forEach((item) => {
-    const crown = crowns[Math.floor(Math.random() * crowns.length)];
-    const x = Math.random() * (crown.clientWidth - 36);
-
-    const blessWrap = document.createElement('div');
-    blessWrap.className = 'bless-wrap';
-    blessWrap.style.left = `${x}px`;
-    blessWrap.style.top = `${crown.clientHeight}px`;
-
-    const line = document.createElement('div');
-    line.className = 'bless-line';
-    line.style.height = "38px";
-
-    const tag = document.createElement('div');
-    tag.className = 'bless-tag';
-    tag.innerText = '🏷️';
-    tag.title = `${item.nickname || '匿名'}：${item.content}`;
-
-    tag.addEventListener('click', () => {
-      alert(`【${item.nickname || '匿名'}】\n${item.content}`);
-    });
-
-    blessWrap.appendChild(line);
-    blessWrap.appendChild(tag);
-    crown.appendChild(blessWrap);
+  g.appendChild(swing);
+  g.addEventListener("click", ()=>{
+    alert((row.nickname || "一位粉丝") + "：\n" + (row.message || ""));
   });
+  tagsG.appendChild(g);
 }
 
-const modal = document.getElementById('blessModal');
-const openBtn = document.getElementById('openModal');
-const closeBtn = document.getElementById('closeModal');
-const sendBtn = document.getElementById('sendBless');
-const nickInput = document.getElementById('nickInput');
-const contentInput = document.getElementById('contentInput');
+/* ---------- 读取已审核通过的祈福 ---------- */
+async function loadBlessings(){
+  if(!db) return;
+  const {data,error} = await db.from("blessings").select("*").eq("status","approved").order("created_at");
+  if(error){ console.error(error); return; }
+  tagsG.innerHTML = "";
+  (data||[]).forEach((row,i)=>addTag(row,i,false));
+}
+loadBlessings();
 
-openBtn.onclick = ()=> modal.style.display="flex";
-closeBtn.onclick = ()=> modal.style.display="none";
+/* ---------- 提交 ---------- */
+let selType = "sign";
+document.querySelectorAll(".type").forEach(o=>{
+  o.onclick = ()=>{
+    document.querySelectorAll(".type").forEach(x=>x.classList.remove("sel"));
+    o.classList.add("sel"); selType = o.dataset.t;
+  };
+});
+const mask = document.getElementById("mask");
+document.getElementById("addBtn").onclick = ()=> mask.classList.add("on");
+document.getElementById("cancel").onclick = ()=> mask.classList.remove("on");
+mask.addEventListener("click", e=>{ if(e.target===mask) mask.classList.remove("on"); });
 
-sendBtn.onclick = async ()=>{
-  const nickname = nickInput.value.trim();
-  const content = contentInput.value.trim();
-  if(!content){
-    alert("请填写祈福内容");
-    return;
-  }
-  const {error} = await supabase.from('blessings').insert([
-    {nickname, content, status:"pending"}
-  ]);
-  if(error){
-    alert("提交失败："+error.message);
-  }else{
-    alert("提交成功，等待审核✨");
-    modal.style.display="none";
-    nickInput.value="";
-    contentInput.value="";
-  }
+document.getElementById("ok").onclick = async ()=>{
+  const nick = document.getElementById("nick").value.trim();
+  const msg  = document.getElementById("msg").value.trim();
+  if(!msg){ alert("写一句祝福吧"); return; }
+  if(!db){ alert("网络未连通，稍后再试"); return; }
+  const {error} = await db.from("blessings").insert([{
+    nickname: nick, message: msg, item_type: selType, status: "pending"
+  }]);
+  if(error){ alert("提交失败：" + error.message); return; }
+  alert("提交成功！审核通过后就会挂上树 🌸");
+  document.getElementById("nick").value = "";
+  document.getElementById("msg").value = "";
+  mask.classList.remove("on");
 };
 
-window.addEventListener('load', loadBlessings);
-</script>
+/* ---------- 木鱼 ---------- */
+(function(){
+  const muyu = document.getElementById("muyu");
+  const body = document.getElementById("mBody");
+  const mallet = document.getElementById("mMallet");
+  const meritEl = document.getElementById("merit");
+  let merit = Number(localStorage.getItem("hh_merit") || 0);
+  meritEl.textContent = merit;
+  let ac = null, timer = null;
 
+  muyu.addEventListener("click", ()=>{
+    merit++;
+    localStorage.setItem("hh_merit", merit);
+    meritEl.textContent = merit;
+
+    mallet.style.transformOrigin = "62px 58px";
+    body.style.transformOrigin = "100px 120px";
+    mallet.style.transition = "transform .3s cubic-bezier(.34,1.6,.5,1)";
+    body.style.transition = "transform .12s";
+    mallet.style.transform = "rotate(22deg)";
+    body.style.transform = "scale(1.05,.94)";
+    clearTimeout(timer);
+    timer = setTimeout(()=>{
+      mallet.style.transform = "rotate(0deg)";
+      body.style.transform = "scale(1,1)";
+    },110);
+
+    const p = el("text",{x:100,y:20,"text-anchor":"middle","font-size":18,
+      fill:"#C8402F","font-weight":"700"});
+    p.textContent = "+1";
+    muyu.appendChild(p);
+    let t0 = 0;
+    const anim = setInterval(()=>{
+      t0 += 30;
+      p.setAttribute("y", 20 - t0*0.9);
+      p.setAttribute("opacity", Math.max(0, 1 - t0/40));
+      if(t0 >= 900){ clearInterval(anim); p.remove(); }
+    }, 30);
+
+    try{
+      if(!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+      const t = ac.currentTime;
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(540, t);
+      o.frequency.exponentialRampToValueAtTime(275, t + 0.06);
+      g.gain.setValueAtTime(0.32, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+      o.connect(g).connect(ac.destination);
+      o.start(t); o.stop(t + 0.13);
+    }catch(e){}
+  });
+})();
+</script>
 </body>
 </html>
