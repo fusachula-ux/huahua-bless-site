@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>祈福园地｜🌸花花祝福地🌸</title>
+<title>祈福园地｜华华祝福地</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
@@ -81,18 +81,13 @@
         <stop offset="70%" stop-color="#8A5735"/>
         <stop offset="100%" stop-color="#5F3A21"/>
       </linearGradient>
-      <radialGradient id="L1" cx="34%" cy="26%" r="82%">
-        <stop offset="0%" stop-color="#CFE7A0"/><stop offset="50%" stop-color="#99C566"/>
-        <stop offset="100%" stop-color="#78A64B"/>
-      </radialGradient>
-      <radialGradient id="L2" cx="32%" cy="24%" r="84%">
-        <stop offset="0%" stop-color="#C6DF96"/><stop offset="50%" stop-color="#8FBC5F"/>
-        <stop offset="100%" stop-color="#6E9B45"/>
-      </radialGradient>
-      <radialGradient id="L3" cx="36%" cy="28%" r="80%">
-        <stop offset="0%" stop-color="#D8EDB0"/><stop offset="50%" stop-color="#AACF79"/>
-        <stop offset="100%" stop-color="#86B357"/>
-      </radialGradient>
+      <linearGradient id="leafFlat" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#AFD383"/>
+        <stop offset="100%" stop-color="#8CBC61"/>
+      </linearGradient>
+      <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="16"/>
+      </filter>
     </defs>
 
     <!-- 背景 -->
@@ -169,34 +164,20 @@ const treesG = document.getElementById("trees");
 const floraG = document.getElementById("flora");
 const tagsG  = document.getElementById("tags");
 
-/* ---------- 三棵树：同尺寸，横向填满 ---------- */
-const CROWN_CY = 252;
+/* ---------- 三棵树：整块色块，形状简单 ---------- */
+const CROWN_CY = 272;
 const TREES = [
   {cx:232, cy:CROWN_CY},
   {cx:520, cy:CROWN_CY-4},
   {cx:812, cy:CROWN_CY}
 ];
 
-const BUMPS = [
-  {dx:0,dy:12,r:158,g:"L2"},
-  {dx:-146,dy:-6,r:58,g:"L3"},
-  {dx:-120,dy:72,r:60,g:"L1"},
-  {dx:-60,dy:120,r:62,g:"L3"},
-  {dx:6,dy:130,r:62,g:"L1"},
-  {dx:72,dy:118,r:60,g:"L3"},
-  {dx:126,dy:62,r:60,g:"L1"},
-  {dx:148,dy:-14,r:58,g:"L3"},
-  {dx:106,dy:-88,r:60,g:"L1"},
-  {dx:44,dy:-130,r:62,g:"L3"},
-  {dx:-26,dy:-134,r:60,g:"L1"},
-  {dx:-94,dy:-104,r:60,g:"L3"},
-  {dx:-150,dy:-64,r:56,g:"L1"},
-  {dx:-2,dy:6,r:104,g:"L1"},
-  {dx:-84,dy:-30,r:76,g:"L3"},
-  {dx:80,dy:-24,r:76,g:"L2"},
-  {dx:-52,dy:78,r:72,g:"L2"},
-  {dx:56,dy:82,r:72,g:"L1"},
-  {dx:6,dy:-88,r:74,g:"L2"}
+/* 只保留 4 个大轮廓，合并成一整片树冠 */
+const CROWN = [
+  {dx:0,   dy:-34, r:100},
+  {dx:-76, dy:24,  r:82},
+  {dx:76,  dy:24,  r:82},
+  {dx:0,   dy:44,  r:88}
 ];
 
 (function drawTrees(){
@@ -204,33 +185,39 @@ const BUMPS = [
     const g = el("g",{});
     const cx = t.cx, cy = t.cy;
 
-    /* 树干：粗壮，底宽上窄 */
+    /* 树干：简单渐细，不带分叉 */
     g.appendChild(el("path",{
-      d:`M${cx-30} 554
-         C${cx-28} 500 ${cx-25} 452 ${cx-23} 400
-         L${cx+23} 400
-         C${cx+25} 452 ${cx+28} 500 ${cx+30} 554 Z`,
+      d:`M${cx-31} 552
+         C${cx-29} 508 ${cx-26} 448 ${cx-25} 394
+         L${cx+25} 394
+         C${cx+26} 448 ${cx+29} 508 ${cx+31} 552 Z`,
       fill:"url(#gTrunk)"
     }));
-    /* 分叉枝条（大部分被树冠挡住） */
+    /* 树干左侧受光 */
     g.appendChild(el("path",{
-      d:`M${cx-6} 498 C${cx-28} 484 ${cx-50} 466 ${cx-62} 420`,
-      stroke:"#8B5636","stroke-width":27,"stroke-linecap":"round",fill:"none"
-    }));
-    g.appendChild(el("path",{
-      d:`M${cx+6} 498 C${cx+28} 484 ${cx+50} 466 ${cx+62} 420`,
-      stroke:"#8B5636","stroke-width":27,"stroke-linecap":"round",fill:"none"
-    }));
-    /* 树干高光 */
-    g.appendChild(el("path",{
-      d:`M${cx-13} 550 C${cx-13} 500 ${cx-12} 456 ${cx-11} 412`,
-      stroke:"#B98A62","stroke-width":6,"stroke-linecap":"round",fill:"none",opacity:".5"
+      d:`M${cx-16} 550 C${cx-15} 502 ${cx-14} 450 ${cx-14} 404`,
+      stroke:"#B98A62","stroke-width":9,"stroke-linecap":"round",fill:"none",opacity:".38"
     }));
 
-    /* 树冠 */
-    BUMPS.forEach(b=>{
-      g.appendChild(el("circle",{cx:cx+b.dx,cy:cy+b.dy,r:b.r,fill:`url(#${b.g})`}));
+    /* 树冠：同色合并 + 一层柔光（裁在轮廓内，不外溢） */
+    const clipId = "crownClip" + TREES.indexOf(t);
+    if(!document.getElementById(clipId)){
+      const cp = document.createElementNS(NS,"clipPath");
+      cp.setAttribute("id", clipId);
+      CROWN.forEach(c=>{
+        cp.appendChild(el("circle",{cx:cx+c.dx,cy:cy+c.dy,r:c.r}));
+      });
+      document.querySelector("#world defs").appendChild(cp);
+    }
+    const crownG = el("g",{"clip-path":`url(#${clipId})`});
+    CROWN.forEach(c=>{
+      crownG.appendChild(el("circle",{cx:cx+c.dx,cy:cy+c.dy,r:c.r,fill:"url(#leafFlat)"}));
     });
+    crownG.appendChild(el("ellipse",{cx:cx-42,cy:cy-66,rx:100,ry:74,
+      fill:"#DAEDBA",opacity:".9",filter:"url(#soft)"}));
+    crownG.appendChild(el("ellipse",{cx:cx+26,cy:cy+104,rx:120,ry:52,
+      fill:"#7FAE55",opacity:".42",filter:"url(#soft)"}));
+    g.appendChild(crownG);
 
     treesG.appendChild(g);
   });
@@ -267,16 +254,16 @@ const BUMPS = [
   }
 })();
 
-/* ---------- 挂点：每棵树 6 个，绳子长短错落 ---------- */
+/* ---------- 挂点：绳子长短错落，避开树干 ---------- */
 const ANCHORS = [];
-[[ -60,50],[-8,88],[40,46],[92,92],[140,52],[172,40]].forEach(([dx,len])=>{
-  ANCHORS.push({x:TREES[0].cx+dx, y:404, len:len});
+[[ 62,52],[92,88],[116,46],[138,84],[156,58]].forEach(([dx,len])=>{
+  ANCHORS.push({x:TREES[0].cx+dx, y:392, len:len});
 });
-[[ -140,64],[-86,104],[-28,56],[32,96],[92,62],[144,44]].forEach(([dx,len])=>{
-  ANCHORS.push({x:TREES[1].cx+dx, y:400, len:len});
+[[ -142,62],[-108,100],[-64,50],[62,92],[100,46],[138,78]].forEach(([dx,len])=>{
+  ANCHORS.push({x:TREES[1].cx+dx, y:388, len:len});
 });
-[[ -144,52],[-92,92],[-34,48],[26,88],[84,60],[138,42]].forEach(([dx,len])=>{
-  ANCHORS.push({x:TREES[2].cx+dx, y:404, len:len});
+[[ -140,56],[-102,92],[-60,48],[64,88],[104,50],[142,72]].forEach(([dx,len])=>{
+  ANCHORS.push({x:TREES[2].cx+dx, y:392, len:len});
 });
 
 const EMOJI = {sign:"🏷️",flower:"🌸",trophy:"🏆",apple:"🍎",star:"⭐"};
