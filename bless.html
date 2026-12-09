@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>祈福园地</title>
+<title>祈福园地｜华华祝福地</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// 替换成你自己的
+// ========= 替换成你自己的 =========
 const supabaseUrl = "https://edauoeuibgwhrztwtrsw.supabase.co";
 const supabaseKey = "sb_publishable_uqFsV3wU9s-LQhiLfZjcVQ_lBmLYqXw";
 const supabase = supabase.createClient(supabaseUrl, supabaseKey);
@@ -16,12 +16,28 @@ const supabase = supabase.createClient(supabaseUrl, supabaseKey);
 body {
   background-color: #f7f5e9;
   overflow-x: hidden;
-  font-family: sans-serif;
+  font-family: system-ui, sans-serif;
 }
+/* 导航栏，和你首页一致 */
+nav{
+  background:#3a6b35;
+  padding:16px;
+  text-align:center;
+  z-index:20;
+  position:relative;
+}
+nav a{
+  color:#fff;
+  text-decoration:none;
+  margin:0 14px;
+  font-size:18px;
+}
+nav a:hover{text-decoration:underline;}
+
 .scene-wrap {
   position: relative;
   width: 100%;
-  min-height: 90vh;
+  min-height: calc(100vh - 64px);
   overflow: hidden;
 }
 .grass {
@@ -30,7 +46,7 @@ body {
   width: 100%;
   height: 220px;
   background: linear-gradient(to top, #a7d88c, #c8ecb0);
-  border-radius: 140px 140px 0 0;
+  border-radius: 120px 120px 0 0;
 }
 .flower {
   position: absolute;
@@ -40,31 +56,34 @@ body {
 .tree-group {
   display: flex;
   justify-content: center;
-  gap: 48px;
+  gap: 120px;
   position: absolute;
-  bottom: 160px;
+  bottom: 180px;
   width: 100%;
 }
 .tree {
   position: relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
 }
 .tree-trunk {
-  margin: 0 auto;
-  width: 48px;
-  height: 110px;
-  background: #7b4a2b;
-  border-radius: 0 0 12px 12px;
+  width:32px;
+  height:64px;
+  background:#7b4a2b;
+  border-radius:0 0 10px 10px;
 }
 .tree-crown {
   position: relative;
-  width: 220px;
-  height: 200px;
+  width:160px;
+  height:140px;
+  margin-bottom:-6px;
 }
 .ball {
-  position: absolute;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #a2e07e, #58b058);
-  opacity: 0.93;
+  position:absolute;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, #a2e07e, #58b058);
+  opacity:0.93;
 }
 .bless-wrap {
   position: absolute;
@@ -72,16 +91,17 @@ body {
 }
 .bless-line {
   width:1px;
-  background:#444;
+  background:#333;
   margin:0 auto;
 }
 .bless-tag {
   font-size:20px;
+  cursor:pointer;
 }
 .muyu-wrap {
   position: absolute;
-  left: 40px;
-  bottom: 70px;
+  left: 30px;
+  bottom: 90px;
   z-index: 5;
   cursor: pointer;
   user-select: none;
@@ -102,16 +122,16 @@ body {
 }
 .btn-bless {
   position:absolute;
-  bottom:60px;
+  bottom:220px;
   left:50%;
   transform:translateX(-50%);
   z-index:10;
   background:#d63031;
   color:white;
   border:none;
-  padding:12px 28px;
+  padding:10px 24px;
   border-radius:999px;
-  font-size:17px;
+  font-size:16px;
   cursor:pointer;
 }
 .modal {
@@ -142,53 +162,58 @@ body {
 </style>
 </head>
 <body>
-<!-- 导航栏放这里，如果有 -->
+<!-- 导航栏恢复 -->
+<nav>
+  <a href="index.html">首页</a>
+  <a href="bless.html">祈福园地</a>
+  <a href="timeline.html">赛事时间线</a>
+  <a href="voice.html">语音存档</a>
+  <a href="support.html">应援集合</a>
+</nav>
 
 <div class="scene-wrap" id="scene">
   <div class="grass"></div>
-  <!-- 草地上小花 -->
-  <div class="flower" style="left:210px;bottom:80px;">🌸</div>
-  <div class="flower" style="left:340px;bottom:55px;">🌷</div>
-  <div class="flower" style="left:520px;bottom:70px;">🌸</div>
-  <div class="flower" style="right:220px;bottom:65px;">🌼</div>
-  <div class="flower" style="right:380px;bottom:90px;">🌸</div>
+  <!-- 小花位置和截图对齐 -->
+  <div class="flower" style="left:45px;bottom:130px;">🌸</div>
+  <div class="flower" style="left:110px;bottom:122px;">🌸</div>
+  <div class="flower" style="right:60px;bottom:126px;">🌼</div>
 
   <div class="tree-group">
-    <!-- 左树 -->
+    <!-- 左树：4个圆球，和截图一致 -->
     <div class="tree" data-tree="left">
       <div class="tree-crown">
-        <div class="ball" style="width:90px;height:90px;top:8px;left:8px;"></div>
-        <div class="ball" style="width:84px;height:84px;top:0;left:70px;"></div>
-        <div class="ball" style="width:88px;height:88px;top:62px;left:32px;"></div>
-        <div class="ball" style="width:76px;height:76px;top:40px;left:100px;"></div>
+        <div class="ball" style="width:72px;height:72px;top:6px;left:0;"></div>
+        <div class="ball" style="width:68px;height:68px;top:0;left:52px;"></div>
+        <div class="ball" style="width:70px;height:70px;top:50px;left:22px;"></div>
+        <div class="ball" style="width:64px;height:64px;top:32px;left:72px;"></div>
       </div>
       <div class="tree-trunk"></div>
     </div>
     <!-- 中间树 -->
     <div class="tree" data-tree="center">
       <div class="tree-crown">
-        <div class="ball" style="width:92px;height:92px;top:8px;left:10px;"></div>
-        <div class="ball" style="width:86px;height:86px;top:0;left:72px;"></div>
-        <div class="ball" style="width:90px;height:90px;top:63px;left:34px;"></div>
-        <div class="ball" style="width:78px;height:78px;top:41px;left:102px;"></div>
+        <div class="ball" style="width:72px;height:72px;top:6px;left:0;"></div>
+        <div class="ball" style="width:68px;height:68px;top:0;left:52px;"></div>
+        <div class="ball" style="width:70px;height:70px;top:50px;left:22px;"></div>
+        <div class="ball" style="width:64px;height:64px;top:32px;left:72px;"></div>
       </div>
       <div class="tree-trunk"></div>
     </div>
     <!-- 右树 -->
     <div class="tree" data-tree="right">
       <div class="tree-crown">
-        <div class="ball" style="width:90px;height:90px;top:8px;left:8px;"></div>
-        <div class="ball" style="width:84px;height:84px;top:0;left:70px;"></div>
-        <div class="ball" style="width:88px;height:88px;top:62px;left:32px;"></div>
-        <div class="ball" style="width:76px;height:76px;top:40px;left:100px;"></div>
+        <div class="ball" style="width:72px;height:72px;top:6px;left:0;"></div>
+        <div class="ball" style="width:68px;height:68px;top:0;left:52px;"></div>
+        <div class="ball" style="width:70px;height:70px;top:50px;left:22px;"></div>
+        <div class="ball" style="width:64px;height:64px;top:32px;left:72px;"></div>
       </div>
       <div class="tree-trunk"></div>
     </div>
   </div>
 
-  <!-- 左下角木鱼，独立位置 -->
+  <!-- 左下角木鱼 -->
   <div class="muyu-wrap" id="muyu">
-    <svg width="140" height="125" viewBox="0 0 140 126">
+    <svg width="130" height="115" viewBox="0 0 140 126">
       <g id="muyu-body" style="transform-origin:70px 98px;transition:transform .12s;">
         <path d="M26 74 C26 52 44 40 70 40 C96 40 112 54 114 70 C115 78 118 82 124 85 C118 92 106 92 96 90 C88 96 78 100 68 100 C44 100 26 90 26 74 Z"
               fill="#E0B48F" stroke="#2B241D" stroke-width="4" stroke-linejoin="round"/>
@@ -262,7 +287,6 @@ body {
   }
 })();
 
-// 加载祝福，做成垂挂样式
 async function loadBlessings() {
   const { data, error } = await supabase
     .from('blessings')
@@ -277,7 +301,7 @@ async function loadBlessings() {
   const crowns = Array.from(document.querySelectorAll('.tree-crown'));
   data.forEach((item) => {
     const crown = crowns[Math.floor(Math.random() * crowns.length)];
-    const x = Math.random() * (crown.clientWidth - 40);
+    const x = Math.random() * (crown.clientWidth - 36);
 
     const blessWrap = document.createElement('div');
     blessWrap.className = 'bless-wrap';
@@ -286,11 +310,11 @@ async function loadBlessings() {
 
     const line = document.createElement('div');
     line.className = 'bless-line';
-    line.style.height = "42px";
+    line.style.height = "38px";
 
     const tag = document.createElement('div');
     tag.className = 'bless-tag';
-    tag.innerText = '🏮';
+    tag.innerText = '🏷️';
     tag.title = `${item.nickname || '匿名'}：${item.content}`;
 
     tag.addEventListener('click', () => {
